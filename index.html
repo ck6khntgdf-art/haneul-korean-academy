@@ -1,0 +1,61 @@
+
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Haneul Korean Academy</title>
+<style>
+:root{--bg:#f5f3fb;--ink:#201d35;--muted:#77738c;--p:#6956d9;--lav:#eeeaff;--line:#e9e5f2;--g:#21845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:linear-gradient(120deg,#211b43,#5142a4);color:#fff;padding:22px 20px}header h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:#ddd8ff}
+.wrap{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:260px 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.side button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 12px;border-radius:10px;margin:4px 0;cursor:pointer;font:inherit;color:var(--ink)}
+.side button.on{background:var(--p);color:#fff}.side .ok::after{content:" ✓";color:var(--g)}.side .on.ok::after{color:#fff}
+.bar{height:10px;background:#eeeaf5;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--p);width:0}
+.ko{font-size:26px;font-weight:800}.rom{color:#756b9d;font-size:14px}.ex{background:var(--lav);border-radius:12px;padding:12px;margin:8px 0}
+button.a{background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}button.s{background:var(--lav);color:var(--p)}
+input[type=text]{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:6px 0}
+.opt{display:block;border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0;cursor:pointer}.opt.right{background:#e8f6ee;border-color:var(--g)}.opt.wrong{background:#fdeaea;border-color:#c55}
+.fc{cursor:pointer;text-align:center;padding:30px;background:var(--lav);border-radius:14px;min-height:120px}.fb{margin-top:8px;font-weight:700}.good{color:var(--g)}.bad{color:#b33}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>하늘 Haneul Korean Academy</h1><p>10 classes · flashcards · quizzes · auto-checked homework · final exam</p></header>
+<div class="wrap"><aside class="side card"><b>Course progress</b><div class="bar"><span id="pb"></span></div><small id="pt"></small><div id="nav"></div></aside><main id="main"></main></div>
+<script src="lessons.js"></script>
+<script>
+const K="haneulV2";let S={done:{},hw:{},quiz:{},final:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{localStorage.setItem(K,JSON.stringify(S));nav()};
+const $=id=>document.getElementById(id);
+const norm=s=>s.replace(/[\s.,!?。]/g,"").normalize("NFC");
+let cur="home";
+function nav(){let h=`<button class="${cur==='home'?'on':''}" onclick="go('home')">🏠 Dashboard</button>`;
+LESSONS.forEach((l,i)=>{h+=`<button class="${cur==i?'on':''} ${S.done[i]?'ok':''}" onclick="go(${i})">Class ${String(i+1).padStart(2,'0')} · ${l.title}</button>`});
+h+=`<button class="${cur==='final'?'on':''} ${S.final!==null?'ok':''}" onclick="go('final')">📝 Final exam</button><button class="${cur==='grades'?'on':''}" onclick="go('grades')">🎓 My grades</button>`;
+$('nav').innerHTML=h;const n=Object.keys(S.done).length;const p=Math.round(n/LESSONS.length*100);$('pb').style.width=p+'%';$('pt').textContent=n+' of '+LESSONS.length+' classes complete ('+p+'%)'}
+function go(p){cur=p;nav();({home,final:finalPage,grades}[p]||lesson)(p);scrollTo(0,0)}
+function home(){$('main').innerHTML=`<div class="card"><h2>Welcome! 환영합니다</h2><p>Work through the ten classes in order. Each class has a short lesson, flashcards, a practice quiz and a homework sentence that checks itself. Finish all ten, then take the final exam.</p><p>Typing tip: you need a Korean keyboard on your phone or computer for the homework.</p><button class="a" onclick="go(${Math.min(Object.keys(S.done).length,LESSONS.length-1)})">Continue learning →</button></div>`}
+function lesson(i){const l=LESSONS[i];let h=`<div class="card"><small>CLASS ${i+1} OF ${LESSONS.length}</small><h2>${l.title}</h2><p><b>Goal:</b> ${l.goal}</p>${l.body}`;
+l.ex.forEach(e=>h+=`<div class="ex"><div class="ko">${e[0]}</div><div class="rom">${e[1]}</div><div>${e[2]}</div></div>`);h+=`</div>`;
+h+=`<div class="card"><h3>Flashcards</h3><p><small>Tap the card to flip.</small></p><div class="fc" id="fc" onclick="flip()"></div><button class="a s" onclick="fcn(-1)">← Back</button><button class="a" onclick="fcn(1)">Next →</button> <small id="fcc"></small></div>`;
+h+=`<div class="card"><h3>Practice quiz</h3><div id="qz"></div></div>`;
+h+=`<div class="card"><h3>Homework</h3><p>Write in Korean: <b>“${l.hw[0]}”</b></p><input type="text" id="hwi" placeholder="Type in Korean…" value="${S.hw[i]&&S.hw[i].t||''}"><button class="a" onclick="hwc(${i})">Check answer</button><button class="a s" onclick="alert('Hint: '+LESSONS[${i}].hw[2])">Hint</button><div class="fb" id="hwf">${S.hw[i]&&S.hw[i].ok?'<span class=good>✓ Correct, well done!</span>':''}</div></div>`;
+h+=`<div class="card"><button class="a" onclick="mark(${i})">${S.done[i]?'✓ Completed':'Mark class complete'}</button>${i<LESSONS.length-1?`<button class="a s" onclick="go(${i+1})">Next class →</button>`:`<button class="a s" onclick="go('final')">Final exam →</button>`}</div>`;
+$('main').innerHTML=h;fi=0;fl=false;fcr(i);qz(i)}
+let fi=0,fl=false;
+function fcr(i){const v=LESSONS[i].vocab[fi];$('fc').innerHTML=fl?`<div class="ko" style="font-size:22px">${v[2]}</div><div class="rom">${v[1]}</div>`:`<div class="ko">${v[0]}</div>`;$('fcc').textContent=(fi+1)+'/'+LESSONS[i].vocab.length}
+function flip(){fl=!fl;fcr(cur)}function fcn(d){const n=LESSONS[cur].vocab.length;fi=(fi+d+n)%n;fl=false;fcr(cur)}
+function qz(i){const l=LESSONS[i];let h='';l.quiz.forEach((q,n)=>{h+=`<p><b>${n+1}. ${q.q}</b></p>`+q.o.map((o,k)=>`<label class="opt" id="o${n}_${k}" onclick="ans(${i},${n},${k})">${o}</label>`).join('')});$('qz').innerHTML=h+`<div class="fb" id="qs"></div>`}
+let got={};
+function ans(i,n,k){const q=LESSONS[i].quiz[n];if(got[i+'_'+n]!==undefined)return;got[i+'_'+n]=k;q.o.forEach((_,j)=>{const e=$('o'+n+'_'+j);if(j===q.a)e.classList.add('right');else if(j===k)e.classList.add('wrong')});
+const c=LESSONS[i].quiz.filter((_,m)=>got[i+'_'+m]===LESSONS[i].quiz[m].a).length,t=LESSONS[i].quiz.filter((_,m)=>got[i+'_'+m]!==undefined).length;$('qs').textContent=c+' correct out of '+t+' answered';if(t===LESSONS[i].quiz.length){S.quiz[i]=c;save()}}
+function hwc(i){const v=$('hwi').value.trim();const ok=LESSONS[i].hw[1].some(a=>norm(a)===norm(v));S.hw[i]={t:v,ok:ok||(S.hw[i]&&S.hw[i].ok)};save();$('hwf').innerHTML=ok?'<span class=good>✓ Correct, well done!</span>':'<span class=bad>Not quite. Check the particles and verb ending, or tap Hint.</span>'}
+function mark(i){S.done[i]=true;save();go(i)}
+function finalPage(){const all=[];LESSONS.forEach(l=>l.quiz.forEach(q=>all.push(q)));const ex=all.filter((_,n)=>n%2===0).slice(0,10);
+let h=`<div class="card"><h2>Final exam</h2><p>Ten questions, one point each.${S.final!==null?` Your best score: <b>${S.final}/10</b>.`:''}</p>`;ex.forEach((q,n)=>{h+=`<p><b>${n+1}. ${q.q}</b></p>`+q.o.map((o,k)=>`<label class="opt"><input type="radio" name="f${n}" value="${k}"> ${o}</label>`).join('')});
+h+=`<button class="a" id="fs">Submit exam</button><div class="fb" id="fr"></div></div>`;$('main').innerHTML=h;
+$('fs').onclick=()=>{let s=0,miss=[];ex.forEach((q,n)=>{const c=document.querySelector(`input[name=f${n}]:checked`);if(c&&+c.value===q.a)s++;else miss.push(n+1)});S.final=Math.max(S.final||0,s);save();$('fr').innerHTML=`Score: ${s}/10. ${miss.length?'Review questions: '+miss.join(', ')+'.':'Perfect! 잘했어요!'}`}}
+function grades(){let h=`<div class="card"><h2>My grades</h2><table><tr><th>Class</th><th>Lesson</th><th>Quiz</th><th>Homework</th></tr>`;
+LESSONS.forEach((l,i)=>h+=`<tr><td>${i+1}. ${l.title}</td><td>${S.done[i]?'✓':'–'}</td><td>${S.quiz[i]!==undefined?S.quiz[i]+'/'+l.quiz.length:'–'}</td><td>${S.hw[i]&&S.hw[i].ok?'✓':'–'}</td></tr>`);
+h+=`</table><p><b>Final exam:</b> ${S.final!==null?S.final+'/10':'not taken'}</p><p><small>Saved in this browser only.</small></p><button class="a s" onclick="if(confirm('Erase all progress?')){localStorage.removeItem(K);location.reload()}">Reset progress</button></div>`;$('main').innerHTML=h}
+go('home');
+</script></body></html>
