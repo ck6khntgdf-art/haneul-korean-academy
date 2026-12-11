@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152d">
+<title>Haneul Korean Academy</title>
+<style>
+:root{--bg:#f5f3fb;--ink:#201d35;--muted:#77738c;--purple:#6956d9;--lav:#eeeaff;--line:#e9e5f2;--green:#21845b;--pink:#f8e8f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#211b43,#5142a4);color:white;padding:26px max(20px,calc((100vw - 1050px)/2))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;font-size:20px;letter-spacing:.2px}.pill{background:#ffffff20;border:1px solid #ffffff40;padding:7px 12px;border-radius:99px;font-size:12px}
+.hero{max-width:1050px;margin:22px auto 0}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:8px 0}.hero p{color:#e3dfff;margin:8px 0 0;max-width:580px}
+main{max-width:1050px;margin:24px auto;padding:0 18px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat,.panel,.tile{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 5px 18px #31235b08}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px}
+nav{display:flex;gap:8px;overflow:auto;margin:18px 0}.tab{border:0;background:white;color:var(--muted);padding:11px 16px;border-radius:12px;font-weight:700;white-space:nowrap;cursor:pointer}.tab.active{background:var(--purple);color:white}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.panel h2{margin:0 0 8px;font-size:21px}.muted{color:var(--muted)}.eyebrow{color:var(--purple);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.lesson{background:linear-gradient(140deg,#f1edff,#faf8ff);border:1px solid #e7e0ff;border-radius:15px;padding:17px;margin:14px 0}.korean{font-size:27px;font-weight:800;letter-spacing:.4px}.roman{color:#756b9d;font-size:14px}.meaning{font-weight:650;margin-top:5px}
+button.action{background:var(--purple);color:white;border:0;border-radius:11px;padding:11px 16px;font-weight:750;cursor:pointer}button.secondary{background:var(--lav);color:var(--purple)}button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:7px 0 12px;background:#fff;color:var(--ink)}textarea{min-height:100px;resize:vertical}
+.option{display:block;border:1px solid var(--line);padding:12px;border-radius:11px;margin:8px 0;cursor:pointer}.option:has(input:checked){border-color:var(--purple);background:var(--lav)}.option input{width:auto;margin:0 8px 0 0}
+.progress{height:9px;background:#eeeaf5;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--purple);width:0;transition:width .25s}
+.task{padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.done{color:var(--green);font-weight:700}.feedback{padding:12px;border-radius:12px;background:#f1f8f4;margin-top:12px;display:none}.feedback.bad{background:#fff2f2;color:#9b3838}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.hero{margin-top:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">하늘 HANEUL · KOREAN ACADEMY</div><span class="pill">YOUR PERSONAL CLASSROOM</span></div>
+ <section class="hero"><div class="eyebrow" style="color:#c9c0ff">WELCOME, STUDENT</div><h1>Your Korean journey<br>starts here. 🇰🇷</h1><p>Structured lessons, homework, quizzes and exam scores — all in one place. Learn at your own pace, one class at a time.</p></section>
+</header>
+<main>
+ <section class="stats">
+  <div class="stat"><small>Course progress</small><strong id="progressText">0%</strong><div class="progress"><span id="progressBar"></span></div></div>
+  <div class="stat"><small>Exam points</small><strong id="pointsText">0 / 10</strong></div>
+  <div class="stat"><small>Classes completed</small><strong id="classesText">0 / 1</strong></div>
+ </section>
+ <nav>
+  <button class="tab active" data-page="home">🏠 Dashboard</button><button class="tab" data-page="lesson">📚 Class 01</button><button class="tab" data-page="homework">✍️ Homework</button><button class="tab" data-page="exam">📝 Quiz & exam</button><button class="tab" data-page="grades">🎓 My grades</button>
+ </nav>
+ <div id="home" class="page">
+  <div class="layout">
+   <section class="panel"><div class="eyebrow">Continue learning</div><h2>Class 01 · Building your first sentences</h2><p class="muted">Learn how Korean topic and subject particles work, then practise making natural sentences.</p><div class="lesson"><div class="korean">저는 커피를 좋아해요.</div><div class="roman">jeoneun keopireul joahaeyo</div><div class="meaning">I like coffee.</div></div><button class="action" onclick="showPage('lesson')">Enter classroom →</button></section>
+   <aside class="panel"><div class="eyebrow">Your weekly plan</div><h2>Study checklist</h2><div class="task">① Complete Class 01 lesson</div><div class="task">② Submit your homework</div><div class="task">③ Pass the mini exam</div><p class="muted" style="font-size:13px">Your progress is saved on this device.</p></aside>
+  </div>
+ </div>
+ <div id="lesson" class="page" hidden>
+  <section class="panel"><div class="eyebrow">Class 01 · Grammar foundations</div><h2>Topic particles: 은 / 는</h2><p>은 and 는 mark the topic — what the sentence is about. Choose the particle based on the final sound of the noun:</p>
+  <div class="lesson"><b>After a consonant: 은</b><div class="korean">학생은</div><div class="meaning">As for the student…</div></div>
+  <div class="lesson"><b>After a vowel: 는</b><div class="korean">저는</div><div class="meaning">As for me…</div></div>
+  <p><b>Example 1</b></p><div class="lesson"><div class="korean">저는 매일 학교에 가요.</div><div class="roman">jeoneun maeil hakgyoe gayo</div><div class="meaning">I go to school every day.</div></div>
+  <p><b>Example 2</b></p><div class="lesson"><div class="korean">저는 커피를 좋아해요.</div><div class="roman">jeoneun keopireul joahaeyo</div><div class="meaning">I like coffee.</div></div>
+  <p class="muted">Remember: 에 marks a destination or location in this sentence; 를 marks the object of “like.”</p>
+  <button class="action" onclick="markLesson()">Mark lesson complete</button> <button class="action secondary" onclick="showPage('exam')">Take the quiz →</button><div id="lessonFeedback" class="feedback"></div>
+  </section>
+ </div>
+ <div id="homework" class="page" hidden>
+  <section class="panel"><div class="eyebrow">Homework · Assignment 01</div><h2>Translate into Korean</h2><p>Write: <b>“I go to school every day.”</b></p><textarea id="homeworkAnswer" placeholder="Type your Korean sentence here…"></textarea><button class="action" onclick="submitHomework()">Submit homework</button><div id="homeworkFeedback" class="feedback"></div><p class="muted" style="font-size:13px">Your answer is saved locally so you can return to it later.</p></section>
+ </div>
+ <div id="exam" class="page" hidden>
+  <section class="panel"><div class="eyebrow">Assessment · 10 points</div><h2>Mini exam 01</h2><p><b>Question 1.</b> Which sentence means “I like coffee”?</p>
+   <label class="option"><input type="radio" name="q1" value="a"> 저는 매일 학교에 가요.</label>
+   <label class="option"><input type="radio" name="q1" value="b"> 저는 커피를 좋아해요.</label>
+   <label class="option"><input type="radio" name="q1" value="c"> 학생은 선생님이에요.</label>
+   <button class="action" onclick="submitExam()">Submit exam</button><div id="examFeedback" class="feedback"></div>
+  </section>
+ </div>
+ <div id="grades" class="page" hidden>
+  <section class="panel"><div class="eyebrow">Student record</div><h2>My grades</h2><div class="task">Class 01 lesson <span id="gradeLesson" class="muted">Not completed</span></div><div class="task">Homework 01 <span id="gradeHomework" class="muted">Not submitted</span></div><div class="task">Mini exam 01 <span id="gradeExam" class="muted">Not taken</span></div><p class="muted">Scores and progress are stored in this browser on this device. This first version does not yet have online accounts or cloud syncing.</p></section>
+ </div>
+</main>
+<footer>Haneul Korean Academy · Beginner pathway · Version 1.0</footer>
+<script>
+const defaults={lesson:false,homework:"",exam:null};
+let data={...defaults};try{data={...defaults,...JSON.parse(localStorage.getItem("haneulAcademy")||"{}")}}catch(e){}
+function save(){localStorage.setItem("haneulAcademy",JSON.stringify(data));render()}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.hidden=p.id!==id);document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===id))}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showPage(t.dataset.page)));
+function markLesson(){data.lesson=true;save();const f=document.getElementById("lessonFeedback");f.style.display="block";f.textContent="Lesson completed. Great work — now try the quiz!";}
+function submitHomework(){const v=document.getElementById("homeworkAnswer").value.trim();data.homework=v;save();const f=document.getElementById("homeworkFeedback");f.style.display="block";f.textContent=v?"Homework saved. Your teacher can review this answer in a future version.":"Write an answer before submitting.";if(!v)f.classList.add("bad");else f.classList.remove("bad")}
+function submitExam(){const a=document.querySelector('input[name="q1"]:checked');const f=document.getElementById("examFeedback");f.style.display="block";if(!a){f.textContent="Choose an answer first.";f.classList.add("bad");return}data.exam=a.value==="b"?10:0;save();f.classList.toggle("bad",data.exam===0);f.textContent=data.exam===10?"Correct! You earned 10 / 10 points.":"Not quite. The correct answer is 저는 커피를 좋아해요. You can review the lesson and try again."}
+function render(){const count=(data.lesson?1:0)+(data.homework?1:0)+(data.exam!==null?1:0);const pct=Math.round(count/3*100);document.getElementById("progressText").textContent=pct+"%";document.getElementById("progressBar").style.width=pct+"%";document.getElementById("pointsText").textContent=(data.exam===null?0:data.exam)+" / 10";document.getElementById("classesText").textContent=(data.lesson?1:0)+" / 1";document.getElementById("gradeLesson").textContent=data.lesson?"Completed":"Not completed";document.getElementById("gradeLesson").className=data.lesson?"done":"muted";document.getElementById("gradeHomework").textContent=data.homework?"Submitted":"Not submitted";document.getElementById("gradeHomework").className=data.homework?"done":"muted";document.getElementById("gradeExam").textContent=data.exam===null?"Not taken":data.exam+" / 10";document.getElementById("gradeExam").className=data.exam!==null?"done":"muted";if(data.homework)document.getElementById("homeworkAnswer").value=data.homework}
+render();
+</script>
+</body>
+</html>
