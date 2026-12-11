@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf3ff">
+<title>Haneul Korean Academy | 하늘 한국어 학원</title>
+<style>
+:root{--navy:#183b63;--blue:#477fb8;--sky:#eaf3ff;--pale:#f5f9ff;--ink:#24364b;--muted:#718198;--line:#dce7f3;--white:#fff;--gold:#e8b95c;--green:#4b987b;--shadow:0 12px 34px rgba(32,69,111,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7faff;color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:255px;background:#fff;border-right:1px solid var(--line);padding:26px 17px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 28px}.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#d9ebff,#eef6ff);display:grid;place-items:center;font-size:24px}.brand strong{display:block;color:var(--navy);font-size:16px}.brand small{color:var(--muted);font-size:11px;letter-spacing:.08em}.nav-label{padding:12px 12px 7px;color:#9aa9bb;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.nav button{width:100%;border:0;background:transparent;color:#63758b;text-align:left;padding:11px 13px;border-radius:12px;margin:2px 0;display:flex;align-items:center;gap:12px;font-weight:600}.nav button:hover,.nav button.active{background:var(--sky);color:var(--navy)}.nav .ico{width:20px;text-align:center;font-size:17px}.sidebar-note{margin:28px 5px 0;padding:16px;background:var(--pale);border:1px solid var(--line);border-radius:16px;color:#5d7590;font-size:12px}.main{margin-left:255px;width:calc(100% - 255px);padding:25px clamp(18px,4vw,52px) 55px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.crumb{color:var(--muted);font-size:13px}.profile{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:30px;font-size:13px}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e4f0ff;color:var(--navy);font-weight:800}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(115deg,#e7f2ff,#f4f8ff 65%,#fff);border:1px solid #d9e8f8;border-radius:24px;padding:clamp(23px,4vw,38px);display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(27px,4vw,39px);line-height:1.15;color:var(--navy);margin:8px 0 12px}h2{font-size:21px;color:var(--navy);margin-bottom:5px}h3{font-size:16px;color:var(--navy);margin-bottom:7px}.sub{color:var(--muted);max-width:620px}.hero-art{font-size:76px;min-width:120px;text-align:center}.btn{border:0;border-radius:12px;background:var(--navy);color:#fff;padding:11px 17px;font-weight:700;box-shadow:0 5px 13px #183b6320}.btn:hover{background:#285783}.btn.secondary{background:#eaf3ff;color:var(--navy);box-shadow:none}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}.btn.small{padding:8px 12px;font-size:13px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head p{color:var(--muted);font-size:13px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow)}.stat{display:flex;align-items:center;gap:13px}.stat-icon{width:43px;height:43px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:20px}.stat strong{display:block;font-size:23px;color:var(--navy);line-height:1.2}.stat small{color:var(--muted)}.progress{height:8px;background:#edf2f8;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#6fa5dc,#9cc7ee);border-radius:20px;width:0}.pill{display:inline-flex;align-items:center;background:#edf5ff;color:#3e6e9e;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800}.muted{color:var(--muted)}.word-list{display:grid;gap:9px}.word{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:13px}.word-num{width:31px;height:31px;border-radius:10px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-weight:800}.word-main{flex:1}.word-main strong{display:block;font-size:17px;color:var(--navy)}.word-main small{color:var(--muted)}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;color:var(--navy)}.flashcard{min-height:205px;display:grid;place-items:center;text-align:center;background:linear-gradient(140deg,#edf5ff,#fff);border:1px solid var(--line);border-radius:20px;padding:25px;margin:12px 0}.flashcard .korean{font-size:38px;color:var(--navy);font-weight:800}.flashcard .meaning{font-size:20px;color:var(--blue)}.quiz-options{display:grid;gap:9px;margin:14px 0}.quiz-options button{padding:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink)}.quiz-options button:hover{border-color:#8ab4df;background:#f7fbff}.feedback{font-weight:700;margin-top:10px}.lesson{display:flex;gap:13px;align-items:center}.lesson-icon{width:46px;height:46px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:21px}.lesson-info{flex:1}.lesson-info strong{display:block;color:var(--navy)}.lesson-info small{color:var(--muted)}.level{border-left:4px solid #a9c9e9}.level:nth-child(2){border-color:#8bb7a7}.level:nth-child(3){border-color:#d9bd78}.level:nth-child(4){border-color:#b4a3d9}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);margin:6px 0 12px}.conversation{background:#f4f8fd;padding:14px;border-radius:14px;margin:8px 0}.line{margin:7px 0}.line b{color:var(--navy)}.badge-list{display:flex;flex-wrap:wrap;gap:9px}.badge-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;min-width:105px}.badge-item span{display:block;font-size:25px}.badge-item small{color:var(--muted)}.footer{margin-top:35px;text-align:center;color:#98a7b8;font-size:12px}.mobile-menu{display:none}.notice{padding:12px 14px;background:#fff8e9;border:1px solid #f1dfb8;border-radius:12px;color:#85652b;font-size:13px}
+@media(max-width:900px){.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.app{display:block}.sidebar{position:fixed;left:-270px;width:255px;transition:left .25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.main{margin:0;width:100%;padding:17px 15px 40px}.mobile-menu{display:inline-flex}.topbar{margin-bottom:17px}.hero-art{font-size:52px;min-width:65px}.grid,.grid.two{grid-template-columns:1fr}.hero{align-items:flex-start}.profile .name{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">☁️</div><div><strong>Haneul Academy</strong><small>하늘 한국어 학원</small></div></div>
+  <nav class="nav">
+    <div class="nav-label">Learning space</div>
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+    <button data-page="daily"><span class="ico">☀</span>Daily Korean</button>
+    <button data-page="hangul"><span class="ico">가</span>Hangul Academy</button>
+    <button data-page="lessons"><span class="ico">▤</span>Courses & Lessons</button>
+    <button data-page="grammar"><span class="ico">✎</span>Grammar Library</button>
+    <button data-page="speaking"><span class="ico">🎙</span>Speaking Practice</button>
+    <button data-page="topik"><span class="ico">🎓</span>TOPIK Preparation</button>
+    <div class="nav-label">My progress</div>
+    <button data-page="achievements"><span class="ico">🏅</span>Achievements</button>
+    <button data-page="profile"><span class="ico">◉</span>My Learning Profile</button>
+  </nav>
+  <div class="sidebar-note"><strong>천천히, 꾸준히!</strong><br>Little by little, consistently. Every Korean word you learn brings you closer to your goal.</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn ghost mobile-menu" id="menuBtn">☰</button><span class="crumb">Haneul Academy / <b id="crumb">Dashboard</b></span></div><div class="profile"><div class="avatar">H</div><span class="name" id="studentName">Student</span><span>☁️</span></div></header>
+
+  <section class="page active" id="dashboard">
+    <div class="hero"><div><div class="eyebrow">Welcome to your learning journey</div><h1>안녕하세요!<br>Welcome to Haneul.</h1><p class="sub">Build your Korean skills one day at a time. Your next step starts here.</p><button class="btn" onclick="showPage('daily')">Start today's learning →</button></div><div class="hero-art">☁️</div></div>
+    <div class="section-head"><div><h2>Your learning overview</h2><p>A little progress every day adds up.</p></div></div>
+    <div class="grid">
+      <div class="card stat"><div class="stat-icon">🔥</div><div><strong id="streak">1 day</strong><small>Learning streak</small></div></div>
+      <div class="card stat"><div class="stat-icon">⭐</div><div><strong id="xp">0 XP</strong><small>Total experience</small></div></div>
+      <div class="card stat"><div class="stat-icon">📚</div><div><strong id="learned">0 / 5</strong><small>Today's words learned</small></div></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Today's goals</h2><p>Keep your momentum going.</p></div><span class="pill" id="goalLabel">0% complete</span></div><div class="progress"><span id="goalBar"></span></div><p class="muted" style="font-size:13px">Learn five words and complete one listening activity.</p></div>
+      <div class="card"><h2>Continue your course</h2><div class="lesson"><div class="lesson-icon">📖</div><div class="lesson-info"><strong>Beginner Korean</strong><small>Lesson 1 · Hangul & pronunciation</small></div><span class="pill">A1</span></div><div class="progress"><span style="width:10%"></span></div><button class="btn ghost small" onclick="showPage('lessons')">View course</button></div>
+    </div>
+    <div class="section-head"><div><h2>Explore the academy</h2><p>Choose a skill to practice.</p></div></div>
+    <div class="grid">
+      <div class="card"><div class="stat-icon">가</div><h3>Learn Hangul</h3><p class="muted">Master Korean letters and sounds.</p><button class="btn ghost small" onclick="showPage('hangul')">Explore Hangul</button></div>
+      <div class="card"><div class="stat-icon">🎧</div><h3>Listen & understand</h3><p class="muted">Practice with short conversations.</p><button class="btn ghost small" onclick="showPage('daily')">Start listening</button></div>
+      <div class="card"><div class="stat-icon">🏆</div><h3>Prepare for TOPIK</h3><p class="muted">Build exam skills step by step.</p><button class="btn ghost small" onclick="showPage('topik')">Explore TOPIK</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="daily">
+    <div class="hero"><div><div class="eyebrow">Your daily Korean routine</div><h1>오늘의 한국어</h1><p class="sub">Five useful words, one short conversation, and a mini quiz. Make today count!</p></div><div class="hero-art">☀️</div></div>
+    <div class="section-head"><div><h2>Today's vocabulary</h2><p>Read each word aloud and try to remember it.</p></div><span class="pill" id="dailyCount">0 / 5 learned</span></div>
+    <div class="card"><div class="word-list" id="wordList"></div></div>
+    <div class="grid two">
+      <div class="card"><h2>Flashcard practice</h2><p class="muted">Try to remember the meaning before revealing it.</p><div class="flashcard"><div><div class="korean" id="flashKorean">친구</div><div class="muted" id="flashRoman">Chingu</div><div class="meaning" id="flashMeaning" style="display:none">Friend</div></div></div><button class="btn secondary" onclick="revealCard()">Reveal meaning</button> <button class="btn ghost" onclick="nextCard()">Next card →</button></div>
+      <div class="card"><h2>Mini vocabulary quiz</h2><p class="muted" id="quizQuestion">What does 친구 mean?</p><div class="quiz-options" id="quizOptions"></div><div class="feedback" id="quizFeedback"></div><button class="btn ghost small" onclick="newQuiz()">New question</button></div>
+    </div>
+    <div class="section-head"><div><h2>Daily listening</h2><p>Read the dialogue, then use the browser's speech feature to hear it if supported.</p></div><span class="pill">Beginner</span></div>
+    <div class="card"><div class="lesson"><div class="lesson-icon">🎧</div><div class="lesson-info"><strong>첫 만남 — Meeting a friend</strong><small>Short conversation · Greetings</small></div></div><div class="conversation"><div class="line"><b>민지:</b> 안녕하세요!</div><div class="line"><b>수진:</b> 안녕하세요. 저는 수진이에요.</div><div class="line"><b>민지:</b> 저는 민지예요. 만나서 반가워요.</div><div class="line"><b>수진:</b> 저도 반가워요!</div></div><button class="btn" onclick="speakDialogue()">▶ Listen to dialogue</button> <button class="btn ghost" onclick="stopSpeech()">Stop</button><h3 style="margin-top:20px">Listening question</h3><p>What does “만나서 반가워요” mean?</p><div class="quiz-options"><button onclick="listenAnswer(this,false)">See you tomorrow</button><button onclick="listenAnswer(this,true)">Nice to meet you</button><button onclick="listenAnswer(this,false)">Thank you very much</button></div><div class="feedback" id="listenFeedback"></div></div>
+  </section>
+
+  <section class="page" id="hangul">
+    <div class="hero"><div><div class="eyebrow">Start with the Korean alphabet</div><h1>한글 — Hangul Academy</h1><p class="sub">Learn the building blocks of Korean: vowels, consonants, and syllable blocks.</p></div><div class="hero-art">가</div></div>
+    <div class="section-head"><div><h2>Basic vowels</h2><p>Tap a letter to hear its approximate sound.</p></div></div><div class="grid" id="vowelGrid"></div>
+    <div class="section-head"><div><h2>Basic consonants</h2><p>Learn the common consonant sounds.</p></div></div><div class="grid" id="consonantGrid"></div>
+    <div class="card" style="margin-top:17px"><h2>How Korean syllables work</h2><p class="muted">Korean letters combine into square-shaped syllable blocks.</p><div class="grid"><div class="card" style="text-align:center"><div style="font-size:38px;color:var(--navy)">가</div><b>ㄱ + ㅏ</b><p class="muted">ga</p></div><div class="card" style="text-align:center"><div style="font-size:38px;color:var(--navy)">나</div><b>ㄴ + ㅏ</b><p class="muted">na</p></div><div class="card" style="text-align:center"><div style="font-size:38px;color:var(--navy)">마</div><b>ㅁ + ㅏ</b><p class="muted">ma</p></div></div></div>
+  </section>
+
+  <section class="page" id="lessons">
+    <div class="hero"><div><div class="eyebrow">Structured learning path</div><h1>Courses & Lessons</h1><p class="sub">Follow a clear path from your first Korean words to confident communication.</p></div><div class="hero-art">📚</div></div>
+    <div class="section-head"><div><h2>Beginner course · A1</h2><p>Sample course outline — customize lessons to match your curriculum.</p></div><span class="pill">10 lessons</span></div>
+    <div class="grid two" id="lessonGrid"></div>
+    <div class="section-head"><div><h2>Learning levels</h2><p>A suggested progression aligned broadly with CEFR-style learning goals.</p></div></div>
+    <div class="grid two">
+      <div class="card level"><span class="pill">A1</span><h3>Level 1 · Beginner</h3><p class="muted">Hangul, greetings, introductions, numbers, basic sentence patterns.</p></div>
+      <div class="card level"><span class="pill">A2</span><h3>Level 2 · Elementary</h3><p class="muted">Daily conversations, particles, common verbs, past and future basics.</p></div>
+      <div class="card level"><span class="pill">B1–B2</span><h3>Level 3 · Intermediate</h3><p class="muted">Longer conversations, connected sentences, reading and practical listening.</p></div>
+      <div class="card level"><span class="pill">C1–C2</span><h3>Level 4 · Advanced</h3><p class="muted">Nuanced expression, formal registers, advanced reading and discussion.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="grammar">
+    <div class="hero"><div><div class="eyebrow">Understand how Korean works</div><h1>Grammar Library</h1><p class="sub">A growing reference for useful Korean grammar patterns and examples.</p></div><div class="hero-art">✎</div></div>
+    <div class="section-head"><div><h2>Beginner grammar notes</h2><p>Search the sample grammar library.</p></div></div><input class="field" id="grammarSearch" placeholder="Search grammar..." oninput="filterGrammar()"><div class="grid two" id="grammarGrid"></div>
+  </section>
+
+  <section class="page" id="speaking">
+    <div class="hero"><div><div class="eyebrow">Speak with confidence</div><h1>Speaking Practice</h1><p class="sub">Listen to a phrase, repeat it aloud, and use your device's speech recognition if supported.</p></div><div class="hero-art">🎙️</div></div>
+    <div class="card"><span class="pill">Speaking prompt · Beginner</span><h2 style="margin-top:14px">자기소개를 해 보세요!</h2><p>Try introducing yourself in Korean.</p><div class="conversation"><div class="line"><b>안녕하세요.</b> — Hello.</div><div class="line"><b>저는 ______예요/이에요.</b> — I am ______.</div><div class="line"><b>만나서 반가워요.</b> — Nice to meet you.</div></div><button class="btn" onclick="speak('안녕하세요. 저는 학생이에요. 만나서 반가워요.')">▶ Hear example</button> <button class="btn secondary" onclick="startRecognition()">🎙️ Try speaking</button><p class="feedback" id="speechResult">Your speech result will appear here.</p><div class="notice">Speech recognition depends on your browser and device. If it is unavailable, listen and repeat the example.</div></div>
+  </section>
+
+  <section class="page" id="topik">
+    <div class="hero"><div><div class="eyebrow">Test of proficiency in Korean</div><h1>TOPIK Preparation</h1><p class="sub">Build reading, listening and vocabulary skills for the Korean proficiency exam.</p></div><div class="hero-art">🎓</div></div>
+    <div class="grid two" style="margin-top:18px"><div class="card"><span class="pill">TOPIK I</span><h2 style="margin-top:12px">Beginner & elementary</h2><p class="muted">Practice basic vocabulary, everyday expressions, listening and reading.</p><button class="btn secondary" onclick="startTopik('I')">Study TOPIK I</button></div><div class="card"><span class="pill">TOPIK II</span><h2 style="margin-top:12px">Intermediate & advanced</h2><p class="muted">Work on longer texts, more complex vocabulary, listening and writing.</p><button class="btn secondary" onclick="startTopik('II')">Study TOPIK II</button></div></div>
+    <div class="card" style="margin-top:15px" id="topikArea"><h2>Sample TOPIK I question</h2><p>다음 중 “학교”의 뜻은 무엇입니까?</p><div class="quiz-options"><button onclick="topikAnswer(this,false)">Hospital</button><button onclick="topikAnswer(this,true)">School</button><button onclick="topikAnswer(this,false)">Library</button></div><div class="feedback" id="topikFeedback"></div></div>
+  </section>
+
+  <section class="page" id="achievements">
+    <div class="hero"><div><div class="eyebrow">Celebrate your progress</div><h1>Achievements</h1><p class="sub">Every completed activity is a step forward. Collect badges as you learn.</p></div><div class="hero-art">🏅</div></div>
+    <div class="section-head"><div><h2>Your badges</h2><p>Some badges unlock as you use the demo.</p></div></div>
+    <div class="badge-list" id="badgeList"></div>
+    <div class="card" style="margin-top:18px"><h2>Your experience points</h2><div class="stat"><div class="stat-icon">⭐</div><div><strong id="xpBig">0 XP</strong><small>Keep learning to earn more XP.</small></div></div><div class="progress"><span id="xpBar"></span></div></div>
+  </section>
+
+  <section class="page" id="profile">
+    <div class="hero"><div><div class="eyebrow">Your personal learning space</div><h1>My Learning Profile</h1><p class="sub">Set your display name and review your learning progress on this device.</p></div><div class="hero-art">☁️</div></div>
+    <div class="card" style="margin-top:18px;max-width:650px"><h2>Student details</h2><label for="nameInput">Display name</label><input class="field" id="nameInput" placeholder="Enter your name"><button class="btn" onclick="saveName()">Save name</button><p class="feedback" id="nameFeedback"></p><h3 style="margin-top:22px">Learning summary</h3><p class="muted" id="profileStats"></p><button class="btn ghost small" onclick="resetProgress()">Reset demo progress</button></div>
+  </section>
+
+  <div class="footer">☁️ Haneul Korean Academy · 하늘 한국어 학원<br>Learn with curiosity. Grow with confidence.</div>
+</main>
+</div>
+<script>
+const words=[
+ {ko:"안녕하세요",roman:"Annyeonghaseyo",en:"Hello",opts:["Goodbye","Hello","Thank you"]},
+ {ko:"감사합니다",roman:"Gamsahamnida",en:"Thank you",opts:["Thank you","Sorry","Friend"]},
+ {ko:"학교",roman:"Hakgyo",en:"School",opts:["Water","School","Home"]},
+ {ko:"친구",roman:"Chingu",en:"Friend",opts:["Teacher","Friend","Family"]},
+ {ko:"물",roman:"Mul",en:"Water",opts:["Food","Book","Water"]}
+];
+
+const lessons=[
+ "Hangul & pronunciation",
+ "Greetings and introductions",
+ "Numbers and dates",
+ "People and family",
+ "Food and ordering",
+ "Places and directions",
+ "Daily routines",
+ "Common verbs",
+ "Building simple sentences",
+ "Review and beginner assessment"
+];
+
+const grammar=[
+ ["은/는","Topic markers","은/는 marks the topic of a sentence. Use 은 after a consonant and 는 after a vowel.","저는 학생이에요. — I am a student."],
+ ["이/가","Subject markers","이/가 marks the subject, often identifying who or what performs an action or has a quality.","친구가 와요. — A friend is coming."],
+ ["이에요/예요","To be (polite)","A polite present-tense way to say “am/is/are”. Use 이에요 after a consonant and 예요 after a vowel.","저는 민지예요. — I am Minji."],
+ ["을/를","Object markers","을/를 marks the object of an action. Use 을 after a consonant and 를 after a vowel.","물을 마셔요. — I drink water."],
+ ["-아요/-어요","Polite present tense","A common polite verb ending. The form depends on the verb stem vowel and conjugation rules.","먹어요. — I eat."],
+ ["에","Time / destination particle","에 can mark a time or destination, depending on context.","학교에 가요. — I go to school."]
+];
+
+const vowels=[
+ ["ㅏ","a"],["ㅓ","eo"],["ㅗ","o"],["ㅜ","u"],
+ ["ㅡ","eu"],["ㅣ","i"],["ㅐ","ae"],["ㅔ","e"]
+];
+
+const consonants=[
+ ["ㄱ","g/k"],["ㄴ","n"],["ㄷ","d/t"],["ㄹ","r/l"],
+ ["ㅁ","m"],["ㅂ","b/p"],["ㅅ","s"],["ㅇ","silent/ng"],
+ ["ㅈ","j"],["ㅎ","h"]
+];
+
+let state;
+try{
+ state=JSON.parse(localStorage.getItem("haneulDemo"))||{
+  xp:0,learned:[],name:"Student",streak:1,
+  quizCorrect:0,listeningDone:false
+ };
+}catch(error){
+ state={
+  xp:0,learned:[],name:"Student",streak:1,
+  quizCorrect:0,listeningDone:false
+ };
+}
+
+let cardIndex=0;
+let quizIndex=2;
+
+function save(){
+ localStorage.setItem("haneulDemo",JSON.stringify(state));
+ renderStats();
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.toggle("active",p.id===id);
+ });
+
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+
+ const navItem=document.querySelector(`[data-page="${id}"]`);
+ document.getElementById("crumb").textContent=
+  navItem?navItem.textContent.trim():id;
+
+ document.getElementById("sidebar").classList.remove("open");
+
+ if(id==="achievements")renderBadges();
+ if(id==="profile")renderProfile();
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  showPage(button.dataset.page);
+ });
+});
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ document.getElementById("sidebar").classList.toggle("open");
+});
+
+function renderWords(){
+ document.getElementById("wordList").innerHTML=words.map((w,i)=>`
+  <div class="word">
+   <div class="word-num">${i+1}</div>
+   <div class="word-main">
+    <strong>${w.ko}</strong>
+    <small>${w.roman} · ${w.en}</small>
+   </div>
+   <button class="icon-btn" onclick="speak('${w.ko}')">🔊</button>
+   <button class="btn small ${state.learned.includes(i)?"secondary":"ghost"}"
+    onclick="markLearned(${i})">
+    ${state.learned.includes(i)?"✓ Learned":"Mark learned"}
+   </button>
+  </div>
+ `).join("");
+
+ document.getElementById("dailyCount").textContent=
+  `${state.learned.length} / 5 learned`;
+}
+
+function markLearned(i){
+ if(!state.learned.includes(i)){
+  state.learned.push(i);
+  state.xp+=10;
+  save();
+  renderWords();
+ }
+}
+
+function renderStats(){
+ document.getElementById("studentName").textContent=state.name||"Student";
+ document.getElementById("streak").textContent=
+  state.streak+" day"+(state.streak===1?"":"s");
+ document.getElementById("xp").textContent=state.xp+" XP";
+ document.getElementById("xpBig").textContent=state.xp+" XP";
+ document.getElementById("learned").textContent=
+  state.learned.length+" / 5";
+
+ let pct=Math.min(100,Math.round(
+  (state.learned.length+(state.listeningDone?1:0))/6*100
+ ));
+
+ document.getElementById("goalBar").style.width=pct+"%";
+ document.getElementById("goalLabel").textContent=pct+"% complete";
+ document.getElementById("xpBar").style.width=Math.min(100,state.xp)+"%";
+}
+
+function revealCard(){
+ document.getElementById("flashMeaning").style.display="block";
+}
+
+function nextCard(){
+ cardIndex=(cardIndex+1)%words.length;
+ let w=words[cardIndex];
+
+ document.getElementById("flashKorean").textContent=w.ko;
+ document.getElementById("flashMeaning").textContent=w.en;
+ document.getElementById("flashMeaning").style.display="none";
+ document.getElementById("flashRoman").textContent=w.roman;
+}
+
+function newQuiz(){
+ quizIndex=Math.floor(Math.random()*words.length);
+ let w=words[quizIndex];
+
+ document.getElementById("quizQuestion").textContent=
+  `What does ${w.ko} mean?`;
+
+ document.getElementById("quizOptions").innerHTML=w.opts.map(o=>`
+  <button onclick="checkQuiz('${o}','${w.en}')">${o}</button>
+ `).join("");
+
+ document.getElementById("quizFeedback").textContent="";
+}
+
+function checkQuiz(answer,correct){
+ let feedback=document.getElementById("quizFeedback");
+
+ if(answer===correct){
+  feedback.textContent="Correct! 잘했어요! +5 XP";
+  feedback.style.color="var(--green)";
+  state.xp+=5;
+  state.quizCorrect++;
+  save();
+ }else{
+  feedback.textContent="Not quite. Try another question!";
+  feedback.style.color="#b66a6a";
+ }
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("Text-to-speech is not supported in this browser.");
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ let utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="ko-KR";
+ utterance.rate=.82;
+
+ speechSynthesis.speak(utterance);
+}
+
+function speakDialogue(){
+ speak("안녕하세요. 안녕하세요. 저는 민지예요. 저는 수진이에요. 만나서 반가워요. 저도 반가워요.");
+}
+
+function stopSpeech(){
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+}
+
+function listenAnswer(button,correct){
+ let feedback=document.getElementById("listenFeedback");
+
+ if(correct){
+  feedback.textContent=
+   "Correct! 만나서 반가워요 means Nice to meet you. +10 XP";
+  feedback.style.color="var(--green)";
+
+  if(!state.listeningDone){
+   state.listeningDone=true;
+   state.xp+=10;
+   save();
+  }
+ }else{
+  feedback.textContent=
+   "Try again. Listen for the phrase used when people meet.";
+  feedback.style.color="#b66a6a";
+ }
+}
+
+function renderHangul(){
+ document.getElementById("vowelGrid").innerHTML=vowels.map(v=>`
+  <button class="card" style="text-align:center;border:1px solid var(--line)"
+   onclick="speak('${v[0]}')">
+   <div style="font-size:32px;color:var(--navy);font-weight:800">${v[0]}</div>
+   <b>${v[1]}</b>
+   <div class="muted" style="font-size:11px">Tap to hear</div>
+  </button>
+ `).join("");
+
+ document.getElementById("consonantGrid").innerHTML=consonants.map(v=>`
+  <button class="card" style="text-align:center;border:1px solid var(--line)"
+   onclick="speak('${v[0]}')">
+   <div style="font-size:32px;color:var(--navy);font-weight:800">${v[0]}</div>
+   <b>${v[1]}</b>
+   <div class="muted" style="font-size:11px">Tap to hear</div>
+  </button>
+ `).join("");
+}
+
+function renderLessons(){
+ document.getElementById("lessonGrid").innerHTML=lessons.map((lesson,i)=>`
+  <div class="card lesson">
+   <div class="lesson-icon">${i+1}</div>
+   <div class="lesson-info">
+    <strong>${lesson}</strong>
+    <small>${i===0?"Start here":"Beginner · A1"}</small>
+   </div>
+   <span class="pill">${i===0?"Start":"Soon"}</span>
+  </div>
+ `).join("");
+}
+
+function renderGrammar(){
+ document.getElementById("grammarGrid").innerHTML=grammar.map(g=>`
+  <div class="card grammar-item">
+   <span class="pill">${g[1]}</span>
+   <h3 style="margin-top:10px">${g[0]}</h3>
+   <p class="muted">${g[2]}</p>
+   <b style="color:var(--navy);font-size:13px">${g[3]}</b>
+  </div>
+ `).join("");
+}
+
+function filterGrammar(){
+ let q=document.getElementById("grammarSearch").value.toLowerCase();
+
+ document.querySelectorAll(".grammar-item").forEach(el=>{
+  el.style.display=el.textContent.toLowerCase().includes(q)?"block":"none";
+ });
+}
+
+function startRecognition(){
+ let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!SR){
+  document.getElementById("speechResult").textContent=
+   "Speech recognition is not available in this browser. You can still practice by listening and repeating.";
+  return;
+ }
+
+ let recognition=new SR();
+ recognition.lang="ko-KR";
+
+ recognition.onresult=event=>{
+  document.getElementById("speechResult").textContent=
+   "You said: "+event.results[0][0].transcript;
+ };
+
+ recognition.onerror=()=>{
+  document.getElementById("speechResult").textContent=
+   "We couldn't access speech recognition. Check your browser permissions.";
+ };
+
+ recognition.start();
+}
+
+function startTopik(level){
+ document.getElementById("topikArea").scrollIntoView({behavior:"smooth"});
+
+ if(level==="II"){
+  document.getElementById("topikArea").querySelector("h2").textContent=
+   "TOPIK II study goals";
+
+  document.getElementById("topikArea").querySelector("p").textContent=
+   "Practice longer reading passages, infer meaning from context, and develop structured writing. This sample quiz is currently for beginner level.";
+ }
+}
+
+function topikAnswer(button,correct){
+ let feedback=document.getElementById("topikFeedback");
+
+ if(correct){
+  feedback.textContent="Correct! 학교 means school.";
+  feedback.style.color="var(--green)";
+  state.xp+=5;
+  save();
+ }else{
+  feedback.textContent="Not quite. 학교 means school.";
+  feedback.style.color="#b66a6a";
+ }
+}
+
+function renderBadges(){
+ let badges=[
+  ["🌱","First steps",state.learned.length>=1],
+  ["📚","Word collector",state.learned.length>=5],
+  ["🎧","Active listener",state.listeningDone],
+  ["⭐","100 XP club",state.xp>=100],
+  ["📝","Quiz learner",state.quizCorrect>=3]
+ ];
+
+ document.getElementById("badgeList").innerHTML=badges.map(b=>`
+  <div class="badge-item" style="opacity:${b[2]?1:.45}">
+   <span>${b[0]}</span>
+   <b>${b[1]}</b>
+   <small>${b[2]?"Unlocked":"Locked"}</small>
+  </div>
+ `).join("");
+}
+
+function saveName(){
+ let name=document.getElementById("nameInput").value.trim();
+
+ if(name){
+  state.name=name;
+  save();
+  document.getElementById("nameFeedback").textContent=
+   "Name saved on this device.";
+  renderProfile();
+ }else{
+  document.getElementById("nameFeedback").textContent=
+   "Please enter a name first.";
+ }
+}
+
+function renderProfile(){
+ document.getElementById("nameInput").value=
+  state.name==="Student"?"":state.name;
+
+ document.getElementById("profileStats").textContent=
+  `${state.learned.length} vocabulary words marked learned · ${state.quizCorrect} correct quiz answers · ${state.xp} XP earned.`;
+}
+
+function resetProgress(){
+ if(confirm("Reset all Haneul demo progress saved in this browser?")){
+  state={
+   xp:0,learned:[],name:"Student",streak:1,
+   quizCorrect:0,listeningDone:false
+  };
+
+  save();
+  renderWords();
+  renderProfile();
+  alert("Demo progress reset.");
+ }
+}
+
+renderWords();
+renderStats();
+newQuiz();
+renderHangul();
+renderLessons();
+renderGrammar();
+renderBadges();
+</script>
+</body>
+</html>
